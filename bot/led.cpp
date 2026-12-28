@@ -16,13 +16,13 @@ void Led::off()
     digitalWrite(pin, LOW);
 }
 
-void Led::blink(int times, int time)
+void Led::blink(int n, int t)
 {
-    for(int i = 0; i < times; i++)
+    for(int i = 0; i < n; i++)
     {
         digitalWrite(pin, HIGH);
-        delay(time);
+        delay(t);
         digitalWrite(pin, LOW);
-        delay(time);
+        delay(t);
     }
 }
