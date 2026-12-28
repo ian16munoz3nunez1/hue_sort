@@ -1,5 +1,10 @@
 # HueSort
 
+## Integrantes del equipo
+- Ian Muñoz
+- David González
+- Edna Briseño
+
 ## Bibliografía y referencias
 
 - [Arduino Documentation](https://docs.arduino.cc/language-reference/)
