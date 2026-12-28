@@ -1,7 +1,9 @@
 #include <WiFi.h>
 #include "arm.h"
 
-WiFiServer server(9999);
+#define led 2
+
+WiFiServer server(4444);
 
 const char* ssid = "IZZI-BC36";
 const char* password = "vm5sstg3";
@@ -10,41 +12,45 @@ IPAddress ip(192,168,1,32);
 IPAddress gateway(192,168,1,1);
 IPAddress mask(255,255,255,0);
 
-int q_1, q_2;
-int current1, current2;
 String msg;
+String theta_1, theta_2;
+int q_1, q_2;
 Arm arm = Arm(25, 26);
 
-int i = 0;
+void blink(int n, int t)
+{
+  for(int i = 0; i < n; i++)
+  {
+    digitalWrite(led, HIGH);
+    delay(t);
+    digitalWrite(led, LOW);
+    delay(t);
+  }
+}
+
 void setup()
 {
+  pinMode(led, OUTPUT);
+
   WiFi.mode(WIFI_STA);
   WiFi.config(ip, gateway, mask);
   WiFi.begin(ssid, password);
 
   while(WiFi.status() != WL_CONNECTED) {}
-  // Serial.begin(115200);
-  // Serial.setTimeout(10);
+
+  blink(3, 100);
 
   server.begin();
 }
 
 void loop()
 {
-  // while(!Serial){}
-
-  // if(Serial.available() > 0)
-  // {
-  //   q_1 = Serial.read();
-  //   q_2 = Serial.read();
-
-  //   arm.setPose(q_1, q_2);
-  // }
-
   WiFiClient client = server.accept();
 
   if(client)
   {
+    blink(2, 300);
+
     while(client.connected())
     {
       if(client.available())
@@ -53,12 +59,17 @@ void loop()
 
         if(msg == "q") break;
 
-        q_1 = msg.charAt(0);
-        q_2 = msg.charAt(1);
+        theta_1 = msg.substring(0, 3);
+        theta_2 = msg.substring(3, 6);
+
+        q_1 = theta_1.toInt();
+        q_2 = theta_2.toInt();
 
         arm.setPose(q_1, q_2);
       }
     }
+
     client.stop();
+    blink(2, 300);
   }
 }
