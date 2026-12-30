@@ -11,7 +11,7 @@ Led led0(2);
 Motor motor1(32, 33);
 Motor motor2(25, 26);
 Motor motor3(14, 12);
-Arm arm = Arm(25, 26);
+Arm arm = Arm(16, 17);
 
 String msg;
 
