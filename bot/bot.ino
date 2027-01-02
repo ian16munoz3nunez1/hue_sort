@@ -34,7 +34,7 @@ void setup()
   WiFi.config(ip, gateway, subnet);
   WiFi.begin(ssid, password);
 
-  while(WiFi.status() != WL_CONNECTED) { led0.blink(1, 2000); }
+  while(WiFi.status() != WL_CONNECTED) {}
   led0.blink(3, 200);
 
   // Serial.begin(115200);
